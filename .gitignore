@@ -1,0 +1,39 @@
+# ── Videos ────────────────────────────────────────────────────────────────────
+videos/*.mp4
+videos/*.avi
+videos/*.mov
+videos/*.mkv
+videos/*.webm
+videos/*.flv
+videos/*.wmv
+videos/*.m4v
+
+# ── Model weights ──────────────────────────────────────────────────────────────
+models/*.pt
+models/*.onnx
+*.pt
+*.onnx
+
+# ── Generated outputs ──────────────────────────────────────────────────────────
+output/
+
+# ── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# ── Debug artifacts ────────────────────────────────────────────────────────────
+debug_frame.jpg
+debug_detection.py
+
+# ── IDE / OS ───────────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
