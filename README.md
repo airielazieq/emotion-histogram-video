@@ -25,7 +25,7 @@ Binary emotion flags per frame → pandas DataFrame → CSV
 Histogram plot (counts + percentages)
 ```
 
-**Emotions detected:** `angry`, `fear`, `happy`, `neutral`, `sad`
+**Emotions detected:** `anger`, `contempt`, `disgust`, `fear`, `happiness`, `neutral`, `sadness`, `surprise`
 
 Each frame produces a binary row — `1` if that emotion is dominant on the face that frame, `0` otherwise.
 
@@ -72,20 +72,33 @@ The emotion model (`enet_b2_8`) downloads automatically (~25 MB) on first run.
 
 ## Usage
 
-Place your video in `videos/` and run with just the filename — no folder prefix needed:
+By default, the script batch-processes videos from:
+
+```text
+C:\Users\PC04\Desktop\video-download-fyp\downloads
+```
+
+Run without `--video` to process every supported video in that folder. Likes are synthesized deterministically until real like labels are available:
+
+```bash
+python emotion_analyzer.py
+```
+
+You can still analyze one video and/or provide real likes:
 
 ```bash
 python emotion_analyzer.py --video myvideo.mp4 --likes 4200
 ```
 
-The script searches `videos/` automatically. Same for weights in `models/`.
+The script searches the input directory automatically. Same for weights in `models/`.
 
 **All arguments:**
 
 | Argument | Default | Description |
 |---|---|---|
-| `--video` | *(required)* | Video filename or path |
-| `--likes` | *(required)* | Number of likes for this video |
+| `--input-dir` | `C:\Users\PC04\Desktop\video-download-fyp\downloads` | Directory used for batch input |
+| `--video` | *(optional)* | Video filename or path |
+| `--likes` | *(optional)* | Number of likes; omitted means synthesize likes |
 | `--weights` | `yolov12m-face.pt` | YOLO face model filename or path |
 | `--output` | `output` | Output directory |
 | `--conf` | `0.40` | Face detection confidence threshold |
@@ -95,16 +108,19 @@ The script searches `videos/` automatically. Same for weights in `models/`.
 
 ## Output
 
-For each video, two files are saved to `output/`:
+For each video, the per-frame CSV, metrics, and top-frame images are saved to `output/`. Histograms are generated once after all videos are processed, using the combined rows from every video.
 
-**`<video_name>_emotions.csv`** — per-frame binary emotion table:
+**`<video_name>_emotions.csv`** — per-frame emotion table. Emotion columns count all classified faces in the frame, while `dominant_*` columns store the single dominant emotion for that frame:
 
-| video | likes | frame_idx | timestamp | faces_detected | angry | fear | happy | neutral | sad |
+| video | likes | frame_idx | timestamp | faces_detected | faces_classified | happiness | neutral | dominant_emotion | dominant_happiness |
 |---|---|---|---|---|---|---|---|---|---|
-| myvideo | 4200 | 0 | 0.0 | 1 | 0 | 0 | 1 | 0 | 0 |
-| myvideo | 4200 | 12 | 0.5 | 1 | 0 | 0 | 0 | 1 | 0 |
+| myvideo | 4200 | 0 | 0.0 | 2 | 2 | 1 | 1 | happiness | 1 |
 
-**`<video_name>_histogram.png`** — dual-panel chart showing raw frame counts and percentage distribution per emotion.
+**`all_videos_emotions.csv`** — combined per-frame emotion table across all processed videos.
+
+**`all_videos_all_emotions_histogram.png`** — all emotions captured across all classified faces, totalled up across every video.
+
+**`all_videos_dominant_emotion_histogram.png`** — dominant emotion per frame across every video.
 
 ---
 

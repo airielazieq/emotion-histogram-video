@@ -37,3 +37,5 @@ debug_detection.py
 .idea/
 .DS_Store
 Thumbs.db
+# Local runtime tuning (loaded by --env-file .env)
+.env
